@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d3b66">
   <meta name="description" content="Tarjeta digital de contacto de H2O Colombia.">
-  <title>Gabriel Ospina Mosquera | H2O Colombia</title>
+  <title>Tarjeta digital | H2O Colombia</title>
   <link rel="icon" type="image/png" href="https://res.cloudinary.com/daib0eknj/image/upload/q_auto/f_auto/v1770840245/Logo_H2O_st7uih.png">
   <style>
     :root {
@@ -212,19 +212,19 @@
 
       <section class="profile">
         <div class="avatar-wrap">
-          <img class="avatar" src="https://res.cloudinary.com/daib0eknj/image/upload/v1790781393/WhatsApp_Image_2026-09-30_at_10.14.32_AM_nkvnz2.jpg" alt="Fotografía de Gabriel Ospina Mosquera">
+          <img class="avatar" alt="">
         </div>
-        <h1>Gabriel Ospina Mosquera</h1>
-        <p class="role">Gerencia</p>
-        <p class="intro">H2O Colombia <br> Soluciones y acompañamiento para hacer realidad tu proyecto.</p>
+        <h1></h1>
+        <p class="role"></p>
+        <p class="intro"></p>
       </section>
 
       <nav class="actions" aria-label="Acciones de contacto">
-        <a class="action primary" href="#" id="save-contact" download="gabriel-ospina-mosquera-h2o.vcf">
+        <a class="action primary" href="#" id="save-contact">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4Zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm3-10H5V5h10v4Z"/></svg>
           Guardar contacto
         </a>
-        <a class="action whatsapp" href="https://wa.me/573102480727?text=Hola%20Gabriel%20Ospina%2C%20vi%20tu%20tarjeta%20digital%20de%20H2O%20Colombia." target="_blank" rel="noopener noreferrer">
+        <a class="action whatsapp" href="#" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.9c0 2.1.5 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.9 0-3.1-1.2-6.1-3.5-8.3Zm-8.4 18.2h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.4-9.9 9.9-9.9 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.8 9.9Zm5.4-7.4c-.3-.1-1.8-.9-2.1-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2.1-.4 0-.5-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.3.7 3.1.6.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
           WhatsApp
         </a>
@@ -239,8 +239,8 @@
       </nav>
 
       <footer class="contact-strip">
-        <a class="contact-link" href="mailto:gerencia@h2ocolombia.com"><strong>Correo</strong><span>gerencia@h2ocolombia.com</span></a>
-        <a class="contact-link" href="tel:+573102480727"><strong>Teléfono</strong><span>+57 3102480727</span></a>
+        <a class="contact-link" href="#"><strong>Correo</strong><span></span></a>
+        <a class="contact-link" href="#"><strong>Teléfono</strong><span></span></a>
       </footer>
     </section>
     <p class="footer">H2O Colombia SAS · <a href="https://h2ocolombia.com" target="_blank" rel="noopener noreferrer">h2ocolombia.com</a> · <a class="legal-link" href="https://drive.google.com/file/d/17CDrxQ6ceZNWt4lfyrG2gvHgHr6epH1B/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Reglamento Interno</a></p>
@@ -250,68 +250,76 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
-    const contact = (id && colaboradores[id]) ? colaboradores[id] : colaboradores["gabriel"];
-    const fullName = `${contact.firstName} ${contact.lastName}`;
-    const whatsappPhone = contact.phone.replace(/\D/g, "");
-    const whatsappMessage = `Hola ${contact.firstName} ${contact.lastName}, vi tu tarjeta digital de H2O Colombia.`;
-
-    document.title = `${fullName} | H2O Colombia`;
-    const avatar = document.querySelector(".avatar");
-    if (contact.avatar) {
-      avatar.src = contact.avatar;
-      avatar.alt = `Fotografía de ${fullName}`;
-    } else {
-      avatar.closest(".avatar-wrap").hidden = true;
-    }
-    document.querySelector("h1").textContent = fullName;
-    document.querySelector(".role").textContent = contact.title;
-    const intro = document.querySelector(".intro");
-    intro.textContent = contact.intro;
-    intro.style.whiteSpace = "pre-line";
-
-    const saveContactLink = document.getElementById("save-contact");
-    saveContactLink.setAttribute("download", contact.vcfFile);
-
-    const whatsappLink = document.querySelector(".action.whatsapp");
-    whatsappLink.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(whatsappMessage)}`;
-
-    const contactLinks = document.querySelectorAll(".contact-strip .contact-link");
-    contactLinks[0].href = `mailto:${contact.email}`;
-    contactLinks[0].querySelector("span").textContent = contact.email;
-    contactLinks[1].href = `tel:${contact.phone}`;
-    contactLinks[1].querySelector("span").textContent = contact.phone.replace(/^\+57(\d{3})(\d{3})(\d{4})$/, "+57 $1 $2 $3");
-
-    function escapeVCard(value) {
-      return value.replace(/([\\,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+    const contact = id && Object.prototype.hasOwnProperty.call(colaboradores, id)
+      ? colaboradores[id]
+      : null;
+    if (id && !contact) {
+      throw new Error(`No existe una tarjeta para el id "${id}".`);
     }
 
-    function buildVCard() {
-      return [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        `N:${escapeVCard(contact.lastName)};${escapeVCard(contact.firstName)};;;`,
-        `FN:${escapeVCard(fullName)}`,
-        `ORG:${escapeVCard(contact.organization)}`,
-        `TITLE:${escapeVCard(contact.title)}`,
-        `TEL;TYPE=CELL:${contact.phone}`,
-        `EMAIL;TYPE=WORK:${contact.email}`,
-        `URL:${contact.website}`,
-        "END:VCARD"
-      ].join("\r\n");
-    }
+    if (contact) {
+      const fullName = `${contact.firstName} ${contact.lastName}`;
+      const whatsappPhone = contact.phone.replace(/\D/g, "");
+      const whatsappMessage = `Hola ${contact.firstName} ${contact.lastName}, vi tu tarjeta digital de H2O Colombia.`;
 
-    document.getElementById("save-contact").addEventListener("click", (event) => {
-      event.preventDefault();
-      const file = new Blob([buildVCard()], { type: "text/vcard;charset=utf-8" });
-      const downloadUrl = URL.createObjectURL(file);
-      const downloadLink = document.createElement("a");
-      downloadLink.href = downloadUrl;
-      downloadLink.download = contact.vcfFile;
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      downloadLink.remove();
-      URL.revokeObjectURL(downloadUrl);
-    });
+      document.title = `${fullName} | H2O Colombia`;
+      const avatar = document.querySelector(".avatar");
+      if (contact.avatar) {
+        avatar.src = contact.avatar;
+        avatar.alt = `Fotografía de ${fullName}`;
+      } else {
+        avatar.closest(".avatar-wrap").hidden = true;
+      }
+      document.querySelector("h1").textContent = fullName;
+      document.querySelector(".role").textContent = contact.title;
+      const intro = document.querySelector(".intro");
+      intro.textContent = contact.intro;
+      intro.style.whiteSpace = "pre-line";
+
+      const saveContactLink = document.getElementById("save-contact");
+      saveContactLink.setAttribute("download", contact.vcfFile);
+
+      const whatsappLink = document.querySelector(".action.whatsapp");
+      whatsappLink.href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(whatsappMessage)}`;
+
+      const contactLinks = document.querySelectorAll(".contact-strip .contact-link");
+      contactLinks[0].href = `mailto:${contact.email}`;
+      contactLinks[0].querySelector("span").textContent = contact.email;
+      contactLinks[1].href = `tel:${contact.phone}`;
+      contactLinks[1].querySelector("span").textContent = contact.phone.replace(/^\+57(\d{3})(\d{3})(\d{4})$/, "+57 $1 $2 $3");
+
+      function escapeVCard(value) {
+        return value.replace(/([\\,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+      }
+
+      function buildVCard() {
+        return [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `N:${escapeVCard(contact.lastName)};${escapeVCard(contact.firstName)};;;`,
+          `FN:${escapeVCard(fullName)}`,
+          `ORG:${escapeVCard(contact.organization)}`,
+          `TITLE:${escapeVCard(contact.title)}`,
+          `TEL;TYPE=CELL:${contact.phone}`,
+          `EMAIL;TYPE=WORK:${contact.email}`,
+          `URL:${contact.website}`,
+          "END:VCARD"
+        ].join("\r\n");
+      }
+
+      document.getElementById("save-contact").addEventListener("click", (event) => {
+        event.preventDefault();
+        const file = new Blob([buildVCard()], { type: "text/vcard;charset=utf-8" });
+        const downloadUrl = URL.createObjectURL(file);
+        const downloadLink = document.createElement("a");
+        downloadLink.href = downloadUrl;
+        downloadLink.download = contact.vcfFile;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        URL.revokeObjectURL(downloadUrl);
+      });
+    }
   </script>
 </body>
 </html>
