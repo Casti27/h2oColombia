@@ -61,26 +61,26 @@
         <!-- COLUMNA IZQUIERDA: Formulario -->
         <div class="form-panel">
           <h2>Escríbenos</h2>
-          <p class="form-subtitle">Completa el formulario y te responderemos a la brevedad posible.</p>
+          <p class="form-subtitle">Completa el formulario y tu mensaje llegará directo a nuestro WhatsApp.</p>
 
-          <form id="contactForm" action="https://formspree.io/f/maqlzwjl" method="POST">
+          <form id="contactForm">
             <div class="mb-3">
               <label for="nombre" class="form-label">Nombre</label>
               <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
             </div>
             <div class="mb-3">
-              <label for="email" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="email" name="email" placeholder="tucorreo@email.com" required>
+              <label for="empresa" class="form-label">Empresa</label>
+              <input type="text" class="form-control" id="empresa" name="empresa" placeholder="Opcional">
             </div>
             <div class="mb-3">
-              <label for="telefono" class="form-label">Teléfono</label>
-              <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Opcional">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="Opcional">
             </div>
             <div class="mb-3">
               <label for="mensaje" class="form-label">Mensaje</label>
               <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
             </div>
-            <button type="submit" class="btn btn-h2o w-100">Enviar mensaje</button>
+            <button type="submit" class="btn btn-h2o w-100">Enviar por WhatsApp</button>
           </form>
         </div>
 
@@ -220,37 +220,23 @@
     if(form) {
       form.addEventListener("submit", function(e) {
         e.preventDefault();
-        const data = new FormData(form);
-        fetch(form.action, {
-          method: "POST",
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        })
-        .then(response => {
-          if(response.ok) {
-            form.reset();
-            Swal.fire({
-              icon: 'success',
-              title: '¡Mensaje enviado!',
-              text: 'Gracias por contactarnos. Te responderemos pronto.',
-              confirmButtonColor: '#1BB6C9'
-            });
-          } else {
-            Swal.fire({
-              icon: 'error',
-              title: 'Error',
-              text: 'Hubo un problema al enviar el mensaje. Intenta de nuevo más tarde.',
-              confirmButtonColor: '#1BB6C9'
-            });
-          }
-        })
-        .catch(() => {
-          Swal.fire({
-            icon: 'error',
-            title: 'Error',
-            text: 'Hubo un problema al enviar el mensaje. Intenta de nuevo más tarde.',
-            confirmButtonColor: '#1BB6C9'
-          });
+        // Arma el mensaje y lo abre en WhatsApp
+        const v = (id) => form.elements[id].value.trim();
+        const lines = ["*Mensaje desde la web (Contacto)*", "", "• Nombre: " + v("nombre")];
+        if (v("empresa")) lines.push("• Empresa: " + v("empresa"));
+        if (v("email")) lines.push("• Correo: " + v("email"));
+        lines.push("", v("mensaje"));
+        const url = "https://wa.me/573232251350?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(url, "_blank", "noopener");
+
+        form.reset();
+        Swal.fire({
+          icon: 'success',
+          title: '¡Gracias por escribirnos!',
+          html: 'Abrimos WhatsApp con tu mensaje. Si aún no lo hiciste, presiona <strong>Enviar</strong> en el chat.<br>Te responderemos a la brevedad.' +
+                '<br><br><a href="' + url + '" target="_blank" rel="noopener noreferrer">¿No se abrió WhatsApp? Ábrelo aquí</a>',
+          confirmButtonText: 'Entendido',
+          confirmButtonColor: '#1BB6C9'
         });
       });
     }
@@ -258,7 +244,7 @@
 </script>
 
 <!-- Formulario Flotante -->
-<a href="https://forms.gle/xZ2FpqxTXM3MSFTp7" class="form-float" target="_blank" rel="noopener noreferrer" title="Formulario de Requisición de Fabricación">
+<a href="/cotizar/" class="form-float" title="Cotiza tu bebida por WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="26" height="26">
     <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
   </svg>
