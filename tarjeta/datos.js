@@ -1,3 +1,7 @@
+// IDs de tarjeta NFC.
+// "gabriel" y "maria" ya están bloqueados en sus tarjetas: NO cambiar esos ids.
+// Las demás usan ids genéricos por número de tarjeta física (t03, t04, ...).
+// Si una persona sale, se reemplazan sus datos dentro del mismo id y la tarjeta se reutiliza.
 const colaboradores = {
   gabriel: {
     firstName: "Gabriel",
@@ -23,7 +27,7 @@ const colaboradores = {
     organization: "H2O Colombia SAS",
     website: "https://h2ocolombia.com"
   },
-  juan: {
+  t03: {
     firstName: "Juan Carlos",
     lastName: "Bravo",
     title: "Director de calidad",
@@ -35,7 +39,7 @@ const colaboradores = {
     organization: "H2O Colombia SAS",
     website: "https://h2ocolombia.com"
   },
-  luis: {
+  t04: {
     firstName: "Luis Hernando",
     lastName: "Ortiz Quin",
     title: "Gerencia de operación",
@@ -47,7 +51,7 @@ const colaboradores = {
     organization: "H2O Colombia SAS",
     website: "https://h2ocolombia.com"
   },
-  ricardo: {
+  t05: {
     firstName: "Ricardo",
     lastName: "Aragon Rodriguez",
     title: "Controller",
@@ -56,6 +60,18 @@ const colaboradores = {
     email: "controller@h2ocolombia.com",
     avatar: "",
     vcfFile: "ricardo-aragon-rodriguez-h2o.vcf",
+    organization: "H2O Colombia SAS",
+    website: "https://h2ocolombia.com"
+  },
+  t06: {
+    firstName: "Paola Andrea",
+    lastName: "James Guerrero",
+    title: "Directora de recursos humanos",
+    intro: "H2O Colombia\nSoluciones y acompañamiento para hacer realidad tu proyecto.",
+    phone: "+573103894677",
+    email: "dir.rrhh@h2ocolombia.com",
+    avatar: "",
+    vcfFile: "paola-andrea-james-guerrero-h2o.vcf",
     organization: "H2O Colombia SAS",
     website: "https://h2ocolombia.com"
   }
