@@ -74,5 +74,17 @@ const colaboradores = {
     vcfFile: "paola-andrea-james-guerrero-h2o.vcf",
     organization: "H2O Colombia SAS",
     website: "https://h2ocolombia.com"
+  },
+  t07: {
+    firstName: "Juanita",
+    lastName: "del Pilar",
+    title: "Directora de Tesorería",
+    intro: "H2O Colombia\nSoluciones y acompañamiento para hacer realidad tu proyecto.",
+    phone: "+573134639703",
+    email: "tesoreria@h2ocolombia.com",
+    avatar: "",
+    vcfFile: "juanita-del-pilar-h2o.vcf",
+    organization: "H2O Colombia SAS",
+    website: "https://h2ocolombia.com"
   }
 };
